@@ -1331,7 +1331,7 @@ st.markdown(
 <div class="hero-brand">{undip_logo_html("hero-logo")}<div><div class="hero-univ">{esc(UNIVERSITY)}</div><div class="hero-fac">{esc(FACULTY)}</div></div></div>
 <div class="hero-kicker">Penelitian Tesis · {esc(PROGRAM)}</div>
 <div class="hero-title">Klasifikasi Motif <span>Batik Indonesia</span></div>
-<div class="hero-sub">Sistem pengenalan motif batik berbasis kecerdasan buatan (Convolutional Neural Network, MobileNetV2)
+<div class="hero-sub">Sistem pengenalan motif batik berbasis kecerdasan buatan (Convolutional Neural Network, ConvNeXt-Tiny)
 yang dilengkapi Explainable AI (Grad-CAM) agar dasar keputusan model dapat dilihat dan dipahami.</div>
 <div class="chips">
 <div class="chip"><b>18</b> motif batik</div>
