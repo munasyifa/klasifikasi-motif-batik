@@ -1,6 +1,6 @@
 """
 Dashboard Klasifikasi Motif Batik Indonesia
-CNN (MobileNetV2, Transfer Learning) + Explainable AI (Grad-CAM)
+CNN (ConvNeXt-Tiny) + Explainable AI (Grad-CAM)
 ==================================================================
 Penelitian tesis Magister Sistem Informasi
 Fakultas Sekolah Pascasarjana, Universitas Diponegoro
