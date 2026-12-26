@@ -1,0 +1,7 @@
+﻿Model,Selisih akurasi (poin),Fold yang naik,t,p,p (Holm),"Signifikan (0,05)",Salah menjadi benar,Benar menjadi salah,p McNemar
+ConvNeXt-Tiny,+0.23,4 dari 5,0.834,0.4513,1.0,tidak,12.0,5.0,0.1435
+EfficientNetV2-S,+0.36,4 dari 5,1.439,0.2236,1.0,tidak,,,
+MobileNetV2,+0.67,4 dari 5,1.285,0.2682,1.0,tidak,,,
+DenseNet169 (Filia 2023),-0.20,1 dari 5,-0.375,0.7268,1.0,tidak,,,
+MobileNetV2 (Perdana 2025),+0.54,2 dari 5,0.722,0.5104,1.0,tidak,,,
+MobileNetV1 (Sastypratiwi 2024),+0.53,3 dari 5,0.479,0.6566,1.0,tidak,,,

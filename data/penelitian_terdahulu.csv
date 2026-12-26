@@ -1,0 +1,6 @@
+Penelitian,Objek (di paper),Metode,Akurasi di paper (%),Re-implementasi: akurasi (%),Re-implementasi: F1 makro (%)
+Rangkuti dkk. (2021),Citra batik,MU2ECS-LBP dan kNN,99.91,55.04 ± 3.11,54.63 ± 3.37
+Filia dkk. (2023),"Batik, data tidak seimbang",DenseNet169 dengan augmentasi,84.62,97.83 ± 0.52,97.82 ± 0.52
+Sastypratiwi dkk. (2024),Motif insang,MobileNet dengan transfer learning,98.0,96.23 ± 0.85,96.22 ± 0.87
+Perdana dkk. (2025),3 kelas batik,MobileNetV2 dengan transfer learning,99.46,96.57 ± 0.94,96.59 ± 0.95
+Penelitian ini,20 kelas batik,ConvNeXt-Tiny dengan transfer learning dua tahap,,99.03 ± 0.32,99.03 ± 0.32

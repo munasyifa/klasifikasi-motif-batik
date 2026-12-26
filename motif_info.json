@@ -1,74 +1,164 @@
 {
+  "betawi": {
+    "asal": "Jakarta",
+    "deskripsi": "Batik khas masyarakat Betawi yang mengangkat budaya dan ikon Jakarta, seperti ondel-ondel, tanjidor, dan Monas, dengan warna cerah dan kontras. Ondel-ondel dipercaya sebagai penolak bala.",
+    "sumber": [
+      "https://tirto.id/mengenal-batik-betawi-motif-dan-ciri-khasnya-gyZ1",
+      "https://www.metrotvnews.com/play/bD2CMDoJ-ini-5-motif-batik-betawi-paling-populer"
+    ]
+  },
   "bokor-kencono": {
-    "asal": "Jawa",
-    "deskripsi": "Motif batik Jawa yang namanya berasal dari bokor kencana, yaitu wadah berhias emas."
+    "asal": "Surakarta",
+    "deskripsi": "Motif geometris dengan pola dasar lung-lungan (sulur tanaman). Namanya berasal dari bokor kencana, yaitu wadah dari emas. Maknanya harapan, keagungan, dan kewibawaan.",
+    "sumber": [
+      "https://www.orami.co.id/magazine/batik-solo?page=all"
+    ]
+  },
+  "buketan": {
+    "asal": "Pekalongan, Jawa Tengah",
+    "deskripsi": "Batik pesisir bermotif rangkaian bunga, sering dilengkapi kupu-kupu atau burung. Namanya berasal dari kata bouquet. Motif ini muncul pada masa kolonial Belanda dan dikenal lewat karya pembatik Eliza van Zuylen.",
+    "sumber": [
+      "https://artsandculture.google.com/asset/1QHUsOYktYpBkA",
+      "https://artsandculture.google.com/asset/batik-tulis-replika-buketan-van-zuylen/AgG9tgOpyArpSA"
+    ]
   },
   "dayak": {
     "asal": "Kalimantan",
-    "deskripsi": "Motif bernuansa budaya Dayak, antara lain menampilkan burung enggang, tameng, dan ornamen alam yang dimaknai sebagai kedekatan masyarakat dengan alam."
+    "deskripsi": "Motif bernuansa budaya Dayak, antara lain sulur, burung enggang, tameng, dan batang garing (pohon kehidupan). Burung enggang melambangkan kedekatan masyarakat Dayak dengan alam.",
+    "sumber": [
+      "https://www.iwarebatik.org/?p=8132",
+      "https://www.orami.co.id/magazine/batik-dayak"
+    ]
   },
   "jlamprang": {
     "asal": "Pekalongan, Jawa Tengah",
-    "deskripsi": "Motif geometris berupa lingkaran, titik, dan kotak dengan bunga di tengah lingkaran, menyerupai kain patola India. Namanya diambil dari pohon jlamprang yang dahulu banyak tumbuh di Pekalongan."
+    "deskripsi": "Motif geometris dari titik, lingkaran, dan kotak dengan bunga padma di tengah lingkaran. Motif ini dibuat sebagai pengganti kain tenun patola dari India. Namanya diambil dari pohon jlamprang yang dahulu banyak tumbuh di Pekalongan.",
+    "sumber": [
+      "https://www.e3s-conferences.org/10.1051/e3sconf/202235904003",
+      "https://www.e3s-conferences.org/10.1051/e3sconf/202235904001",
+      "https://ejournal.brin.go.id/kalpataru/article/view/2702"
+    ]
   },
   "kawung": {
-    "asal": "Jawa",
-    "deskripsi": "Pola lingkaran atau elips yang saling bersilang, menyerupai penampang buah kolang-kaling. Termasuk motif klasik Jawa."
+    "asal": "Yogyakarta / Surakarta",
+    "deskripsi": "Salah satu motif tertua, berupa bentuk elips yang tersusun berulang seperti penampang buah aren (kolang-kaling). Maknanya kesempurnaan, kemurnian, dan kesucian. Dahulu termasuk motif larangan di lingkungan keraton.",
+    "sumber": [
+      "https://www.goodnewsfromindonesia.id/ragam/budaya/motif-batik-khas-jogja-dari-corak-hingga-makna",
+      "https://artsandculture.google.com/asset/batik-cloth-unknown/zgEaie3oPs6ZNA"
+    ]
   },
   "liong": {
-    "asal": "Pengaruh Tionghoa–Jawa",
-    "deskripsi": "Motif naga (liong) dengan pengaruh budaya Tionghoa. Naga dimaknai sebagai pelindung sekaligus simbol kekuasaan."
+    "asal": "Pekalongan, Jawa Tengah",
+    "deskripsi": "Motif naga (liong) yang lahir dari pengaruh budaya Tionghoa pada batik pesisir. Naga melambangkan kekuatan, keberanian, dan perlindungan.",
+    "sumber": [
+      "https://www.zalora.co.id/blog/fashion/inspiration/mengenal-ragam-motif-batik-pekalongan-dan-maknanya/",
+      "https://www.orami.co.id/magazine/batik-pekalongan"
+    ]
   },
   "mega-mendung": {
     "asal": "Cirebon, Jawa Barat",
-    "deskripsi": "Motif awan bergelombang berlapis gradasi warna, ikon batik Cirebon. Awan melambangkan kehidupan dan kesuburan sebagai pembawa hujan."
+    "deskripsi": "Motif awan berlapis dengan gradasi warna, ikon batik Cirebon yang mendapat pengaruh budaya Tionghoa. Maknanya manusia diharapkan mampu menahan amarah dan membawa kesejukan, seperti awan mendung yang meneduhkan bumi.",
+    "sumber": [
+      "https://www.goodnewsfromindonesia.id/ragam/budaya/batik-mega-mendung-makna-warna-warni-motif-dan-filosofinya",
+      "https://journal.unismuh.ac.id/index.php/harmoni/article/download/12698/pdf"
+    ]
   },
   "parang": {
     "asal": "Yogyakarta / Surakarta",
-    "deskripsi": "Motif klasik berupa garis diagonal bergelombang yang tersusun berulang."
+    "deskripsi": "Motif klasik berupa jalinan bentuk seperti huruf S yang membentuk garis miring. Namanya dikaitkan dengan kata pereng, yang berarti lereng. Maknanya kesinambungan dan semangat yang tidak pernah surut. Beberapa jenis parang termasuk motif larangan keraton.",
+    "sumber": [
+      "https://www.orami.co.id/magazine/batik-solo?page=all",
+      "https://kumparan.com/pandangan-jogja/rahasia-penciptaan-batik-parang-oleh-pendiri-kerajaan-mataram-islam-yogyakarta-1whq0g6eQmo",
+      "https://www.metrotvnews.com/play/bVDCjov4-motif-batik-ini-hanya-boleh-dipakai-raja-apa-saja-ya"
+    ]
   },
   "sekarjagad": {
-    "asal": "Jawa",
-    "deskripsi": "Motif menyerupai peta dunia: bidang tak beraturan seperti pulau yang diisi beragam isen dan ornamen. Melambangkan keindahan keberagaman."
+    "asal": "Surakarta / Yogyakarta",
+    "deskripsi": "Bidang-bidang tak beraturan seperti pulau pada peta, masing-masing berisi ornamen berbeda. Namanya ditafsirkan sebagai bunga dunia (sekar jagad) atau peta dunia (kaart jagad). Maknanya keindahan dan keberagaman.",
+    "sumber": [
+      "https://ejournal.upi.edu/index.php/fesyen/article/download/9844/6092",
+      "https://javanologi.uns.ac.id/en/2022/10/17/batik-sekar-jagad-en/"
+    ]
   },
   "sidoluhur": {
-    "asal": "Surakarta / Yogyakarta",
-    "deskripsi": "Motif klasik Jawa yang melambangkan harapan akan keluhuran budi dan martabat."
+    "asal": "Surakarta",
+    "deskripsi": "Motif klasik dengan bidang belah ketupat berisi ornamen dan titik halus. Sido berarti jadi dan luhur berarti mulia, sehingga maknanya harapan akan keluhuran budi dan martabat. Dasar motifnya sama dengan Sidomukti dan Sidomulyo.",
+    "sumber": [
+      "https://filosofi-batik.blogspot.com/2016/02/motifs-sidomulyo.html",
+      "https://www.orami.co.id/magazine/batik-solo"
+    ]
   },
   "sidomukti": {
-    "asal": "Surakarta / Yogyakarta",
-    "deskripsi": "Motif klasik Jawa yang melambangkan harapan akan kemuliaan dan kemakmuran, lazim dikenakan pengantin."
+    "asal": "Surakarta",
+    "deskripsi": "Pengembangan dari motif Sidomulyo oleh Pakubuwana IV, dengan latar berisi ukel (lengkung kecil). Ornamennya antara lain pohon hayat, sayap garuda, bangunan, dan kupu-kupu. Mukti berarti makmur, sehingga motif ini lazim dikenakan pengantin.",
+    "sumber": [
+      "https://etd.repository.ugm.ac.id/penelitian/detail/38428",
+      "https://www.orami.co.id/magazine/batik-solo?page=all"
+    ]
   },
   "sidomulyo": {
-    "asal": "Jawa",
-    "deskripsi": "Berasal dari kata sido (menjadi) dan mulyo (mulia), melambangkan harapan hidup bahagia, sejahtera, dan berlimpah rezeki. Bentuknya geometris, berupa bidang persegi berisi kupu-kupu, garuda, atau pohon."
+    "asal": "Surakarta",
+    "deskripsi": "Motif klasik sejak zaman Mataram Kartasura, berupa bidang belah ketupat dengan latar putih pada bentuk aslinya. Sido berarti jadi dan mulyo berarti mulia. Maknanya harapan akan kemuliaan dan keluarga yang harmonis.",
+    "sumber": [
+      "https://www.iwarebatik.org/?p=1333",
+      "https://etd.repository.ugm.ac.id/penelitian/detail/38428"
+    ]
   },
   "singa-barong": {
     "asal": "Cirebon, Jawa Barat",
-    "deskripsi": "Menampilkan singa barong, makhluk mitologi gabungan singa, sayap garuda, badan gajah, dan lidah naga, yang terinspirasi dari Keraton Kanoman. Dimaknai sebagai simbol spiritual dan keharmonisan."
+    "deskripsi": "Terinspirasi dari kereta kencana Singa Barong milik Keraton Kasepuhan. Singa Barong adalah makhluk mitologi gabungan singa, belalai gajah, sayap garuda, dan lidah naga.",
+    "sumber": [
+      "https://openjournal.unpam.ac.id/index.php/Sasindo/article/view/44097/22475",
+      "https://jurnal.isbi.ac.id/index.php/panggung/article/view/116/manual/PanduanOJS.pdf",
+      "https://jim.unindra.ac.id/index.php/vhdkv/article/download/7870/pdf_1"
+    ]
   },
   "srikaton": {
-    "asal": "Jawa",
-    "deskripsi": "Motif batik Jawa dengan ornamen yang tersusun rapat dan warna dominan cokelat."
+    "asal": "Surakarta",
+    "deskripsi": "Motif klasik dengan sayap garuda (lar) yang tampak menonjol, pohon hayat yang diapit sepasang burung, ular, dan bunga. Maknanya kemakmuran dan perlindungan terhadap alam.",
+    "sumber": [
+      "https://repository.isi-ska.ac.id/id/eprint/4031/1/Aan%20Sudarwanto%2C%20S.Sn.%2C%20M.Sn.pdf",
+      "http://www.infobatik.com/category/jenis-batik/page/2/"
+    ]
   },
   "tribusono": {
-    "asal": "Jawa",
-    "deskripsi": "Motif batik Jawa dengan ornamen flora yang tersusun padat."
+    "asal": "Surakarta",
+    "deskripsi": "Batik kontemporer berupa perpaduan sulur (lung-lungan), bunga, daun, dan burung yang tersusun padat, dengan titik-titik pada latarnya. Maknanya regenerasi dan keharmonisan.",
+    "sumber": [
+      "https://journal.formosapublisher.org/index.php/ijads/article/view/14733",
+      "https://artsandculture.google.com/asset/batik-tulis-tribusono-warna/GgExkDQ5_fO_iw"
+    ]
   },
   "tujuh-rupa": {
     "asal": "Pekalongan, Jawa Tengah",
-    "deskripsi": "Batik pesisir kaya warna yang menampilkan hewan dan tumbuhan seperti burung, merak, naga, dan kupu-kupu, lahir dari perpaduan budaya lokal dan Tionghoa."
+    "deskripsi": "Batik pesisir kaya warna yang menampilkan tumbuhan dan hewan, hasil perpaduan budaya lokal dan Tionghoa. Hiasannya sering mengambil bentuk dari keramik Tiongkok. Maknanya kelembutan dan ikatan dengan leluhur.",
+    "sumber": [
+      "https://en.wikipedia.org/wiki/Tujuh_rupa_(batik)",
+      "https://en.wikipedia.org/wiki/Indonesian_batik_patterns"
+    ]
   },
   "tuntrum": {
     "asal": "Surakarta",
-    "deskripsi": "Truntum (tuntrum) berasal dari kata tumaruntun, yang berarti tumbuh kembali, melambangkan cinta yang bersemi kembali. Dikenakan orang tua pengantin dan dikaitkan dengan Kanjeng Ratu Beruk, permaisuri Sunan Pakubuwana III."
+    "deskripsi": "Dikenal juga sebagai Truntum, berupa taburan bintang kecil atau bunga tanjung. Namanya dari kata tumaruntum, yang berarti tumbuh kembali. Motif ini diciptakan Kanjeng Ratu Kencana, istri Pakubuwana III, sebagai lambang cinta yang tulus, dan biasa dikenakan orang tua pengantin.",
+    "sumber": [
+      "https://artsandculture.google.com/asset/batik-truntum-sari/1wGzIAV0woperA",
+      "https://kumparan.com/abigail-eilien-soesanto/kawung-parang-truntum-ketika-sehelai-batik-menyimpan-doa-dan-filosofi-hidup-27le9sOR6Bw",
+      "https://www.orami.co.id/magazine/batik-solo"
+    ]
   },
   "wahyu-tumurun": {
     "asal": "Yogyakarta",
-    "deskripsi": "Motif keraton dengan mahkota dan sepasang burung berhadapan sebagai lambang turunnya wahyu atau anugerah ilahi."
+    "deskripsi": "Ciri utamanya mahkota yang tampak melayang dengan sepasang burung atau ayam yang berhadapan. Maknanya anugerah Tuhan yang turun kepada manusia. Motif ini dikenakan antara lain pada malam midodareni.",
+    "sumber": [
+      "https://sultanateinstitute.com/islamic-civilization/6767/batik-wahyu-tumurun-ekspresi-keislaman-kraton-mataram",
+      "https://www.detik.com/jateng/budaya/d-6438018/catat-ini-deretan-motif-batik-untuk-pengantin-dalam-pernikahan-adat-jogja"
+    ]
   },
   "wirasat": {
     "asal": "Yogyakarta",
-    "deskripsi": "Motif dengan bunga bercahaya di tengah yang memancar ke empat arah, melambangkan ilham ilahi, harapan, dan keteguhan hati dalam mengambil keputusan hidup."
+    "deskripsi": "Motif dengan bentuk seperti bunga bercahaya di tengah yang memancar ke empat arah. Maknanya ilham dari Tuhan, harapan, dan kekuatan batin dalam mengambil keputusan hidup.",
+    "sumber": [
+      "https://www.iwarebatik.org/wirasat-dg/"
+    ]
   }
 }

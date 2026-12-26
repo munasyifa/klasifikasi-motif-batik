@@ -1,0 +1,7 @@
+﻿Model,Citra uji,Salah prediksi sebelum,Salah prediksi sesudah,Perubahan jumlah salah
+ConvNeXt-Tiny,3000,36,29,-7
+EfficientNetV2-S,3000,43,32,-11
+MobileNetV2,3000,81,61,-20
+DenseNet169 (Filia 2023),3000,59,65,6
+MobileNetV2 (Perdana 2025),3000,119,103,-16
+MobileNetV1 (Sastypratiwi 2024),3000,129,113,-16

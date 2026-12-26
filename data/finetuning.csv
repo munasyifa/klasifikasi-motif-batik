@@ -1,0 +1,8 @@
+Model,Sebelum fine-tuning (%),"Sesudah fine-tuning, tanpa TTA (%)",Sesudah fine-tuning + TTA (%),Kenaikan karena fine-tuning (poin),Kenaikan karena TTA (poin)
+MobileNetV2,56.91 ± 3.86,97.80 ± 0.93,97.97 ± 0.86,40.89,0.17
+EfficientNetV2-S,53.60 ± 3.69,99.07 ± 0.19,98.93 ± 0.09,45.47,-0.13
+ConvNeXt-Tiny,93.83 ± 0.81,99.00 ± 0.35,99.03 ± 0.32,5.17,0.03
+LBP-kNN (Rangkuti 2021),55.04 ± 3.11,55.04 ± 3.11,55.04 ± 3.11,0.0,0.0
+DenseNet169 (Filia 2023),90.43 ± 0.36,97.83 ± 0.52,97.83 ± 0.52,7.4,0.0
+MobileNetV1 (Sastypratiwi 2024),66.97 ± 2.39,96.23 ± 0.85,96.23 ± 0.85,29.27,0.0
+MobileNetV2 (Perdana 2025),70.90 ± 0.71,96.57 ± 0.94,96.57 ± 0.94,25.67,0.0
