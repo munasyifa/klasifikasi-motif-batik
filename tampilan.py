@@ -230,8 +230,56 @@ def motif_bg_css(slug: str, opacity: float = 0.9) -> str:
 
 
 @lru_cache(maxsize=None)
-def hero_pattern_uri() -> str:
-    return _uri(p_kawung(GOLD, None, 0.16))
+def kawung_uri(warna: str, op: float) -> str:
+    return _uri(p_kawung(warna, None, op))
+
+
+@lru_cache(maxsize=None)
+def tumpal_uri(isi: str, garis: str) -> str:
+    """Tumpal: deretan segitiga yang lazim menghiasi tepi kain batik."""
+    inner = (
+        f"<path d='M0 22 L14 2 L28 22 Z' fill='{isi}'/><path d='M7 22 L14 11 L21 22 Z' fill='{garis}'/>"
+        f"<circle cx='0' cy='6' r='1.8' fill='{isi}'/><circle cx='28' cy='6' r='1.8' fill='{isi}'/>"
+        f"<rect y='21' width='28' height='1.5' fill='{isi}'/>"
+    )
+    return _uri(_svg(inner, 28, 22))
+
+
+@lru_cache(maxsize=None)
+def bunga_uri(warna: str) -> str:
+    """Bunga kawung kecil untuk judul dan nomor langkah."""
+    kelopak = "".join(f"<ellipse cx='0' cy='-11.5' rx='3.9' ry='7' transform='rotate({a})'/>" for a in range(0, 360, 45))
+    return _uri(_svg(f"<g fill='{warna}'>{kelopak}<circle r='3.2'/></g>", 40, 40, None, viewbox="-20 -20 40 40"))
+
+
+# Foto pada kepala halaman: dua baris yang bergerak pelan berlawanan arah.
+BARIS_FOTO = (
+    ("mega-mendung", "kawung", "tujuh-rupa", "parang", "sidomukti", "buketan"),
+    ("singa-barong", "sidoluhur", "betawi", "wirasat", "jlamprang", "dayak"),
+)
+
+
+@lru_cache(maxsize=1)
+def css_foto_kepala() -> str:
+    aturan = []
+    for kunci in sum(BARIS_FOTO, ()):
+        path = photo_index().get(kunci)
+        if not path:
+            continue
+        with Image.open(path) as im:
+            im = ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (200, 150))
+            buf = io.BytesIO()
+            im.save(buf, "JPEG", quality=74)
+        aturan.append(f".fk-{kunci}{{background-image:url(data:image/jpeg;base64,{base64.b64encode(buf.getvalue()).decode()})}}")
+    return "".join(aturan)
+
+
+def foto_kepala_html() -> str:
+    baris = "".join(
+        f'<div class="fk-baris b{n}">' + "".join(f'<i class="fk fk-{k}"></i>' for k in isi * 2) + "</div>"
+        for n, isi in enumerate(BARIS_FOTO)
+    )
+    return f'<div class="fk-wadah" aria-hidden="true">{baris}</div>'
 
 
 @lru_cache(maxsize=None)
@@ -245,16 +293,6 @@ def logo_uri() -> str:
         "<circle r='6.5' fill='#F4E4A6'/>"
     )
     return _uri(_svg(inner, 100, 100, None, viewbox="-50 -50 100 100"))
-
-
-@lru_cache(maxsize=None)
-def ornament_uri() -> str:
-    inner = (
-        f"<g fill='none' stroke='{GOLD}' stroke-width='1.4'><polygon points='14,1 21,7 14,13 7,7'/></g>"
-        f"<g fill='{GOLD}'><circle cx='0' cy='7' r='1.6'/><circle cx='28' cy='7' r='1.6'/>"
-        "<circle cx='14' cy='7' r='1.6'/></g>"
-    )
-    return _uri(_svg(inner, 28, 14))
 
 
 @lru_cache(maxsize=None)
@@ -301,8 +339,11 @@ def css() -> str:
         teks = f.read()
     return (
         "<style>"
-        + teks.replace("__HERO_PATTERN__", hero_pattern_uri())
-        .replace("__ORNAMENT__", ornament_uri())
-        .replace("__LOGO__", logo_uri())
+        + teks.replace("__KAWUNG_GELAP__", kawung_uri("#D4AF37", 0.17))
+        .replace("__KAWUNG_TERANG__", kawung_uri("#8B5A2B", 0.075))
+        .replace("__TUMPAL__", tumpal_uri("#D4AF37", "#14304F"))
+        .replace("__BUNGA__", bunga_uri("#B8922A"))
+        .replace("__BUNGA_TERANG__", bunga_uri("#F1DC9A")).replace("__LOGO__", logo_uri())
+        + css_foto_kepala()
         + "</style>"
     )

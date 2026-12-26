@@ -59,6 +59,8 @@ def esc(text) -> str:
 
 
 def tulis(teks: str):
+    for kata in ("ConvNeXt-Tiny", "Grad-CAM", "F1-score"):  # tidak terpotong di akhir baris
+        teks = teks.replace(kata, f'<span class="nb">{kata}</span>')
     st.markdown(teks, unsafe_allow_html=True)
 
 
@@ -90,9 +92,9 @@ def angka(items, kolom=4):
     tulis(f'<div class="grid{kolom}">{isi}</div>')
 
 
-def langkah(items, kolom):
+def langkah(items, kolom, nomor=True):
     isi = "".join(
-        f'<div class="box"><div class="box-n">{i}</div><div class="box-t">{t}</div><div class="box-d">{d}</div></div>'
+        f'<div class="box langkah">{f'<div class="nomor">{i}</div>' if nomor else ""}<div class="box-t">{t}</div><div class="box-d">{d}</div></div>'
         for i, (t, d) in enumerate(items, 1)
     )
     tulis(f'<div class="grid{kolom}">{isi}</div>')
@@ -179,21 +181,9 @@ JML = len(class_names)
 # KEPALA HALAMAN
 # ----------------------------------------------------------------------
 tulis(
-    f"""
-<div class="hero">
-<div>
-<div class="hero-brand">{tp.undip_logo_html("hero-logo")}<div><div class="hero-univ">{UNIVERSITY}</div><div class="hero-fac">{FACULTY} · {PROGRAM}</div></div></div>
-<div class="hero-title">Klasifikasi Motif <span>Batik Indonesia</span></div>
-<div class="hero-sub">Unggah foto kain batik, dan sistem akan menebak motifnya sekaligus menunjukkan bagian foto yang menjadi dasar tebakannya.</div>
-<div class="hero-meta">Penelitian tesis <b>{RESEARCHER}</b> · NIM {NIM}</div>
-</div>
-<div class="hero-stat">
-<div class="hero-num">{ACC}%</div>
-<div class="hero-lab">rata-rata akurasi uji model {UTAMA} pada pengujian 5-fold</div>
-<div class="hero-row"><div><b>{JML}</b><span>motif batik</span></div><div><b>3.000</b><span>foto diuji</span></div><div><b>{SALAH_SSD}</b><span>foto salah tebak</span></div></div>
-</div>
-</div>
-"""
+    f'''<div class="kepala">{tp.foto_kepala_html()}<div class="kepala-isi">{tp.undip_logo_html("kepala-logo")}<div><div class="kepala-inst"><b>{UNIVERSITY}</b><br>{FACULTY} · {PROGRAM}</div>
+<div class="kepala-judul">Klasifikasi Motif Batik Indonesia</div>
+<div class="kepala-meta">Penelitian tesis {RESEARCHER} · NIM {NIM}</div></div></div><div class="tumpal"></div></div>'''
 )
 
 # ----------------------------------------------------------------------
@@ -202,35 +192,35 @@ tulis(
 with st.sidebar:
     tulis(
         '<div class="side-brand"><div class="side-logo"></div><div><div class="side-brand-t">Batik Vision</div>'
-        '<div class="side-brand-s">CNN dan Explainable AI</div></div></div><div class="side-h">Pengaturan tampilan</div>'
+        '<div class="side-brand-s">Klasifikasi motif batik</div></div></div><div class="side-h">Pengaturan Tampilan</div>'
     )
-    top_k = st.slider("Jumlah kemungkinan motif", 1, 10, 3, help="Berapa banyak kemungkinan motif yang ditampilkan, urut dari yang paling mungkin.")
-    show_gradcam = st.checkbox("Tampilkan peta fokus (Grad-CAM)", value=True, help="Bagian foto yang paling berpengaruh pada keputusan model.")
+    top_k = st.slider("Jumlah kemungkinan motif", 1, JML, 3, help="Berapa banyak kemungkinan motif yang ditampilkan, urut dari yang paling mungkin.")
+    show_gradcam = st.checkbox("Tampilkan peta Grad-CAM", value=True, help="Bagian foto yang paling berpengaruh pada keputusan model.")
     gradcam_alpha = st.slider(
-        "Ketebalan warna peta fokus", 0.0, 1.0, 0.45, 0.05, disabled=not show_gradcam,
+        "Ketebalan warna peta", 0.0, 1.0, 0.45, 0.05, disabled=not show_gradcam,
         help="0 = hanya foto asli, 1 = hanya peta warna. Tidak mengubah hasil klasifikasi.",
     )
     tulis(
-        f'<div class="side-h">Model</div><div class="side-card"><b>{UTAMA}</b><br>{JML} motif batik<br>'
-        f"Akurasi uji {ACC} ± {ACC_STD}%<br>Ukuran masukan 224 × 224 piksel</div>"
-        f'<div class="side-h">Peneliti</div><div class="side-card"><b>{RESEARCHER}</b><br>NIM {NIM}<br>{PROGRAM}<br>{UNIVERSITY}</div>'
+        '<div class="side-h">Informasi Model</div><dl class="side-dl">'
+        f"<dt>Arsitektur</dt><dd>{UTAMA}</dd><dt>Jumlah kelas</dt><dd>{JML} motif</dd><dt>Akurasi uji</dt><dd>{ACC} ± {ACC_STD}%</dd>"
+        f"<dt>Ambang keyakinan</dt><dd>{pct(AMBANG, 0)}</dd></dl>"
     )
 
 tab_cls, tab_hasil, tab_about, tab_motif, tab_guide = st.tabs(
-    ["🔍 Klasifikasi", "📊 Hasil Penelitian", "📖 Tentang Penelitian", "🎨 Daftar Motif", "💡 Panduan"]
+    ["Klasifikasi", "Hasil Penelitian", "Tentang Penelitian", "Daftar Motif", "Panduan"]
 )
 
 
 # ======================= TAB 1: KLASIFIKASI ============================
 with tab_cls:
-    judul("Kenali motif batik dari foto", "Gunakan foto yang terang, tajam, dan sebagian besar berisi kain batik.")
+    judul("Klasifikasi Motif Batik", "Unggah foto kain batik yang terang, tajam, dan sebagian besar berisi motif. Sistem menampilkan nama motif, nilai keyakinan, dan peta fokus Grad-CAM.")
     berkas = st.file_uploader("Pilih foto (JPG, JPEG, PNG, BMP, JFIF, atau WEBP)", type=["jpg", "jpeg", "png", "bmp", "jfif", "webp"])
 
     if berkas is None:
-        subjudul(f"{JML} motif yang dapat dikenali", "Belum ada foto yang diunggah. Berikut contoh motif yang dikenali model.")
+        subjudul(f"{JML} Motif yang Dapat Dikenali", "")
         tulis(
             '<div class="tiles">'
-            + "".join(f'<div class="tile" style="{tp.motif_bg_css(s)}"><span>{esc(nama_motif(s))}</span></div>' for s in sorted(class_names))
+            + "".join(f'<div class="tile" style="{tp.motif_bg_css(s)}"><span>{esc(nama_motif(s)[6:])}</span></div>' for s in sorted(class_names))
             + "</div>"
         )
     else:
@@ -264,7 +254,7 @@ with tab_cls:
                         "<li>hindari lipatan kain, bayangan, dan tulisan.</li></ul>"
                         f'<div class="hint">Bisa juga motif ini tidak termasuk dalam {JML} motif yang dikenali model.</div></div></div>'
                     )
-                asal = f'<span class="pill">📍 {esc(info["asal"])}</span>' if info.get("asal") else ""
+                asal = f'<span class="pill">{esc(info["asal"])}</span>' if info.get("asal") else ""
                 desk = f'<div class="hint">{esc(info["deskripsi"])}</div>' if info.get("deskripsi") else ""
                 if yakin:
                     tulis(
@@ -283,8 +273,8 @@ with tab_cls:
 
             if yakin and show_gradcam:
                 subjudul(
-                    "Bagian foto yang dilihat model",
-                    f"Warna merah dan kuning menandai bagian yang paling berpengaruh pada tebakan “{nama_motif(slug)}”. Warna biru berpengaruh kecil.",
+                    "Peta Fokus Grad-CAM",
+                    f"Warna merah dan kuning menandai bagian yang paling berpengaruh pada prediksi “{nama_motif(slug)}”. Warna biru berpengaruh kecil.",
                 )
                 dasar, peta = gabung_peta(crop, cam, gradcam_alpha)
                 g1, g2 = st.columns(2, gap="medium")
@@ -302,41 +292,41 @@ with tab_cls:
                 tabel(semua, f"Lihat kemungkinan semua {JML} motif")
             if yakin:
                 catatan(
-                    f"Hasil ini adalah tebakan model, bukan pengganti penilaian ahli batik. Model selalu memilih salah satu dari {JML} motif, "
+                    f"Hasil ini adalah prediksi model, bukan pengganti penilaian ahli batik. Model selalu memilih salah satu dari {JML} motif, "
                     "termasuk ketika foto berisi motif lain atau bukan batik."
                 )
 
 # ======================= TAB 2: HASIL PENELITIAN =======================
 with tab_hasil:
     judul(
-        f"{UTAMA} meraih akurasi tertinggi",
-        "Tujuh model diuji pada 3.000 foto, 20 motif, dan pembagian data yang sama. Setiap foto diuji satu kali oleh model yang belum pernah melihatnya.",
+        "Hasil Penelitian",
+        f"{UTAMA} memperoleh akurasi tertinggi di antara tujuh model. Semua model diuji pada 3.000 citra, 20 motif, dan pembagian data yang sama. Setiap citra diuji satu kali oleh model yang belum pernah melihatnya.",
     )
     h_model, h_aug, h_motif, h_cam = st.tabs(["Perbandingan model", "Sebelum dan sesudah augmentasi", "Hasil per motif", "Peta fokus Grad-CAM"])
 
     # ---------------------------------------------------- perbandingan model
     with h_model:
         angka([
-            (f"{ACC}%", f"Akurasi {UTAMA}", f"Simpangan antar-fold ± {ACC_STD}", True),
+            (f"{ACC}%", f"Akurasi {UTAMA}", f"Simpangan baku {ACC_STD} poin", True),
             (koma(rerata(_u["F1 makro (%)"])) + "%", "F1-score makro", "Gabungan presisi dan recall, rata-rata 20 motif", False),
             (koma(rerata(_u["Top-3 (%)"])) + "%", "Jawaban benar ada di 3 teratas", "Top-3 accuracy", False),
-            (f"{SALAH_SSD} foto", "Salah tebak", "Dari 3.000 foto uji", False),
+            (f"{SALAH_SSD} citra", "Salah prediksi", "Dari 3.000 citra uji", False),
         ])
         d = pd.DataFrame({
             "Model": peringkat["Model"],
             "Akurasi": [rerata(v) for v in peringkat["Akurasi (%)"]],
             "Std": [float(v.split("±")[1]) for v in peringkat["Akurasi (%)"]],
         })
-        subjudul("Akurasi tujuh model", "Tiga model usulan menempati peringkat 1 sampai 3. Empat model lain adalah metode penelitian terdahulu yang dijalankan ulang pada data yang sama.")
+        subjudul("Akurasi Tujuh Model", "Tiga model usulan menempati peringkat 1 sampai 3. Empat model lain adalah metode penelitian terdahulu yang dijalankan ulang pada data yang sama.")
         tampil_grafik(grafik.peringkat(d, UTAMA), "peringkat")
         catatan(
-            "<b>Cara membacanya.</b> Tanda ± menunjukkan naik-turunnya hasil pada lima kali pengujian. "
+            "<b>Keterangan.</b> Tanda ± menunjukkan naik-turunnya hasil pada lima kali pengujian. "
             "ConvNeXt-Tiny unggul secara signifikan atas empat metode penelitian terdahulu. Terhadap EfficientNetV2-S selisihnya hanya 0,10 poin dan tidak signifikan, "
             "begitu juga terhadap MobileNetV2 usulan (1,07 poin). ConvNeXt-Tiny dipilih karena akurasi, F1-score, dan peringkat rata-ratanya paling tinggi."
         )
         tabel(peringkat[["Peringkat", "Model", "Akurasi (%)", "Presisi makro (%)", "Recall makro (%)", "F1 makro (%)", "Top-3 (%)", "Parameter (juta)", "Latensi (ms)"]])
 
-        subjudul("Kriteria kelayakan model", "Kriteria ditetapkan sebelum hasil diketahui. Enam model CNN memenuhi ketiganya, sedangkan LBP-kNN belum.")
+        subjudul("Kriteria Kelayakan Model", "Kriteria ditetapkan sebelum hasil diketahui. Enam model CNN memenuhi ketiganya, sedangkan LBP-kNN belum.")
         angka([
             ("≥ 95%", "Rata-rata akurasi 5 fold", f"{UTAMA}: {ACC}%", False),
             ("≥ 95%", "Rata-rata F1-score makro", f"{UTAMA}: {koma(rerata(_u['F1 makro (%)']))}%", False),
@@ -344,7 +334,7 @@ with tab_hasil:
         ], kolom=3)
 
         subjudul(
-            "Pengaruh fine-tuning",
+            "Pengaruh Fine-Tuning",
             "Pada tahap pertama hanya lapisan penjawab yang dilatih. Pada tahap kedua (fine-tuning) seluruh lapisan ikut disesuaikan dengan motif batik. "
             "Akurasi ConvNeXt-Tiny naik dari 93,83% menjadi 99,03%.",
         )
@@ -355,7 +345,7 @@ with tab_hasil:
         tampil_grafik(
             grafik.banding(ft, "Model", "sbl", "ssd", (45, 104), ("Sebelum fine-tuning", "Sesudah fine-tuning"), "Akurasi uji (%)"), "finetuning")
 
-        subjudul("Dibandingkan dengan penelitian terdahulu")
+        subjudul("Perbandingan dengan Penelitian Terdahulu")
         pt = baca("penelitian_terdahulu.csv").iloc[:, [0, 1, 2, 3, 4]].copy()
         pt.columns = ["Penelitian", "Data di penelitian asli", "Metode", "Akurasi di penelitian asli (%)", "Akurasi pada data tesis ini (%)"]
         pt["Akurasi di penelitian asli (%)"] = [koma(v) if pd.notna(v) else "–" for v in pt["Akurasi di penelitian asli (%)"]]
@@ -366,36 +356,36 @@ with tab_hasil:
     # ---------------------------------------------------- augmentasi
     with h_aug:
         subjudul(
-            "Apa itu augmentasi?",
-            "Augmentasi membuat variasi baru dari foto latih: dipotong acak, dibalik, diputar, diubah warnanya, atau ditutup sebagian. "
-            "Foto uji tidak pernah diubah. Untuk melihat pengaruhnya, setiap model dilatih dua kali: tanpa augmentasi dan dengan augmentasi.",
+            "Augmentasi Data",
+            "Augmentasi membuat variasi baru dari citra latih: dipotong acak, dibalik, diputar, diubah warnanya, atau ditutup sebagian. "
+            "Citra uji tidak pernah diubah. Untuk melihat pengaruhnya, setiap model dilatih dua kali: tanpa augmentasi dan dengan augmentasi.",
         )
-        gambar("contoh_augmentasi.jpg", "Kolom paling kiri adalah foto asli. Lima kolom berikutnya adalah variasi yang dilihat model saat dilatih dengan augmentasi.")
+        gambar("contoh_augmentasi.jpg", "Kolom paling kiri adalah citra asli. Lima kolom berikutnya adalah variasi yang dilihat model saat dilatih dengan augmentasi.")
         angka([
-            (f"{SBL}%", "Sebelum augmentasi", f"{UTAMA}, {SALAH_SBL} foto salah tebak", False),
-            (f"{SSD}%", "Sesudah augmentasi", f"{UTAMA}, {SALAH_SSD} foto salah tebak", True),
-            (f"+{SELISIH} poin", "Kenaikan akurasi", f"{SALAH_SBL - SALAH_SSD} foto salah tebak lebih sedikit", False),
+            (f"{SBL}%", "Sebelum augmentasi", f"{UTAMA}, {SALAH_SBL} citra salah prediksi", False),
+            (f"{SSD}%", "Sesudah augmentasi", f"{UTAMA}, {SALAH_SSD} citra salah prediksi", True),
+            (f"+{SELISIH} poin", "Kenaikan akurasi", f"{SALAH_SBL - SALAH_SSD} citra salah prediksi lebih sedikit", False),
             (f"{NAIK} dari {len(aug)}", "Model CNN yang akurasinya naik", "DenseNet169 turun 0,20 poin", False),
         ])
 
-        subjudul("Perbandingan enam model CNN")
+        subjudul("Perbandingan Enam Model CNN")
         pilih = st.radio("Metrik yang ditampilkan", ["Akurasi", "Presisi (makro)", "Recall (makro)", "F1 (makro)"], horizontal=True)
         d = pd.DataFrame({"Model": aug["Model"], "a": aug[f"{pilih} sebelum"].map(rerata), "b": aug[f"{pilih} sesudah"].map(rerata)})
         tampil_grafik(grafik.banding(d, "Model", "a", "b", (95, 100), judul=f"{pilih} (%), sumbu dimulai dari 95"), "aug_model")
         catatan(
-            f"<b>Kesimpulannya.</b> Rata-rata akurasi {NAIK} dari {len(aug)} model naik sesudah augmentasi, tetapi kenaikannya kecil dan belum signifikan "
+            f"<b>Interpretasi.</b> Rata-rata akurasi {NAIK} dari {len(aug)} model naik sesudah augmentasi, tetapi kenaikannya kecil dan belum signifikan "
             f"secara statistik pada lima kali pengujian (nilai p = {koma(float(uji.loc[UTAMA, 'p']))} untuk {UTAMA}, batasnya 0,05). "
             "Akurasi sebelum augmentasi memang sudah tinggi, sehingga ruang untuk naik tinggal sedikit."
         )
         tabel(aug)
 
-        subjudul("Hasil setiap fold", "Fold adalah satu kali pengujian dengan seperlima data sebagai foto uji. Lima fold mencakup semua foto.")
+        subjudul("Hasil Setiap Fold", "Fold adalah satu kali pengujian dengan seperlima data sebagai citra uji. Lima fold mencakup semua citra.")
         m = st.selectbox("Pilih model", list(aug["Model"]), key="fold_model")
         f = baca("augmentasi_per_fold.csv")
         f = f[f["Model"] == m].assign(Fold=lambda x: "Fold " + x["Fold"].astype(str))
         tampil_grafik(grafik.banding(f, "Fold", "Akurasi sebelum", "Akurasi sesudah", (94, 100.4), judul="Akurasi uji (%), sumbu dimulai dari 94"), "aug_fold")
 
-        subjudul(f"Proses belajar {UTAMA}", "Garis tebal adalah rata-rata lima fold, garis tipis adalah setiap fold.")
+        subjudul(f"Kurva Pelatihan {UTAMA}", "Garis tebal adalah rata-rata lima fold, garis tipis adalah setiap fold.")
         kv = baca("kurva_validasi.csv")
         c1, c2 = st.columns(2, gap="medium")
         with c1:
@@ -411,7 +401,7 @@ with tab_hasil:
         sempurna = list(pk.loc[pk["F1 sesudah"] >= 100, "Kelas"])
         sulit = pk.tail(3)
         subjudul(
-            "Motif yang mudah dan sulit dikenali",
+            "Kinerja per Motif",
             f"{len(sempurna)} motif mencapai F1-score 100%: {', '.join(sorted(sempurna))}. Tiga motif dengan nilai terendah adalah "
             + ", ".join(f"{k} ({koma(v)}%)" for k, v in zip(sulit["Kelas"][::-1], sulit["F1 sesudah"][::-1])) + ".",
         )
@@ -420,69 +410,69 @@ with tab_hasil:
         st.caption(f"Sesudah augmentasi, F1-score {int((dF > 0).sum())} motif naik, {int((dF == 0).sum())} tetap, dan {int((dF < 0).sum())} turun.")
         tabel(pk)
 
-        subjudul("Confusion matrix", "Setiap baris berisi 150 foto dari satu motif. Kotak biru adalah tebakan benar, kotak oranye adalah tebakan salah.")
+        subjudul("Confusion Matrix", "Setiap baris berisi 150 citra dari satu motif. Kotak biru adalah prediksi tepat, kotak oranye adalah prediksi salah.")
         kond = st.radio("Kondisi", ["Sesudah augmentasi", "Sebelum augmentasi"], horizontal=True, key="cm_kond")
         cm = baca("cm_sesudah.csv" if kond.startswith("Sesudah") else "cm_sebelum.csv", index_col=0)
         benar = int(np.trace(cm.values))
-        tulis(f'<div class="lead"><b>{kond}:</b> {benar:,} foto benar dan {int(cm.values.sum()) - benar} foto salah.</div>'.replace(",", "."))
+        tulis(f'<div class="lead"><b>{kond}:</b> {benar:,} citra benar dan {int(cm.values.sum()) - benar} citra salah.</div>'.replace(",", "."))
         tampil_grafik(grafik.confusion(cm), "cm")
 
-        subjudul("Motif yang sering tertukar", "Dua belas pasangan teratas. Sebelah kiri panah adalah motif sebenarnya, sebelah kanan adalah tebakan model. Sidoluhur, Sidomukti, dan Sidomulyo sering tertukar karena sama-sama tersusun dari belah ketupat dengan titik halus.")
+        subjudul("Motif yang Sering Tertukar", "Dua belas pasangan teratas. Sebelah kiri panah adalah motif sebenarnya, sebelah kanan adalah prediksi model. Sidoluhur, Sidomukti, dan Sidomulyo sering tertukar karena sama-sama tersusun dari belah ketupat dengan titik halus.")
         tampil_grafik(grafik.batang_tertukar(baca("motif_tertukar.csv")), "tertukar")
 
     # ---------------------------------------------------- Grad-CAM
     with h_cam:
         subjudul(
-            "Apakah model melihat motifnya?",
-            "Grad-CAM mewarnai bagian foto yang memengaruhi keputusan model. Merah dan kuning berarti pengaruh besar, biru berarti pengaruh kecil. "
-            "Di setiap pasangan, kiri adalah foto asli dan kanan adalah peta fokusnya.",
+            "Visualisasi Grad-CAM",
+            "Grad-CAM mewarnai bagian citra yang memengaruhi keputusan model. Merah dan kuning berarti pengaruh besar, biru berarti pengaruh kecil. "
+            "Di setiap pasangan, kiri adalah citra asli dan kanan adalah peta fokusnya.",
         )
-        mode = st.radio("Contoh yang ditampilkan", ["Tebakan benar, satu per motif", "Tebakan salah yang paling yakin"], horizontal=True)
-        if mode.startswith("Tebakan benar"):
+        mode = st.radio("Contoh yang ditampilkan", ["Prediksi tepat, satu per motif", "Prediksi salah dengan keyakinan tertinggi"], horizontal=True)
+        if mode.startswith("Prediksi tepat"):
             area = baca("gradcam_pengamatan.csv").set_index("Kelas")["Area yang disorot"]
             item = [(os.path.join("gradcam", c + ".jpg"), f"{nama_motif(c)}: {area[nama_motif(c)[6:]][0].lower() + area[nama_motif(c)[6:]][1:]}") for c in class_names]
         else:
             gs = baca("gradcam_salah.csv")
-            item = [(os.path.join("salah", r["File"]), f"Sebenarnya {r['Sebenarnya']}, ditebak {r['Prediksi']} ({koma(r['Confidence (%)'], 0)}%)") for _, r in gs.iterrows()]
+            item = [(os.path.join("salah", r["File"]), f"Sebenarnya {r['Sebenarnya']}, diprediksi {r['Prediksi']} ({koma(r['Confidence (%)'], 0)}%)") for _, r in gs.iterrows()]
         for i in range(0, len(item), 2):
             for kol, (nama, ket) in zip(st.columns(2, gap="medium"), item[i:i + 2]):
                 with kol:
                     gambar(nama, ket)
 
         catatan(
-            "Pada sebagian besar motif, sorotan berada pada ornamen utama, bukan pada latar atau tepi foto. "
-            "Pada tebakan yang salah, sorotan jatuh pada ornamen yang mirip dengan motif tebakan."
+            "Pada sebagian besar motif, sorotan berada pada ornamen utama, bukan pada latar atau tepi citra. "
+            "Pada prediksi yang salah, sorotan jatuh pada ornamen yang mirip dengan motif hasil prediksi."
         )
 
 # ======================= TAB 3: TENTANG PENELITIAN =====================
 with tab_about:
     judul(THESIS_TITLE, f"{RESEARCHER} · NIM {NIM} · {PROGRAM}, {FACULTY}, {UNIVERSITY}")
 
-    subjudul("Alur penelitian")
+    subjudul("Alur Penelitian")
     langkah([
-        ("Data", "3.000 foto dari 20 motif, masing-masing 150 foto, dari Dataset Batik Indonesia di Kaggle."),
-        ("Pembagian data", "5-fold cross-validation. Foto yang hampir kembar dikunci di fold yang sama."),
-        ("Augmentasi", "Foto latih divariasikan dan dipakai 3 kali per epoch. Foto uji tidak diubah."),
+        ("Data", "3.000 citra dari 20 motif, masing-masing 150 citra, dari Dataset Batik Indonesia di Kaggle."),
+        ("Pembagian data", "5-fold cross-validation. Citra yang hampir kembar dikunci di fold yang sama."),
+        ("Augmentasi", "Citra latih divariasikan dan dipakai 3 kali per epoch. Citra uji tidak diubah."),
         ("Pelatihan", "Dua tahap: melatih lapisan penjawab, lalu fine-tuning seluruh lapisan."),
         ("Evaluasi", "Metrik, kriteria kelayakan, uji statistik, dan peta fokus Grad-CAM."),
     ], 5)
 
-    subjudul("Kerangka sistem informasi", "Model divalidasi lebih dahulu, baru dipakai untuk memprediksi foto dari pengguna.")
+    subjudul("Kerangka Sistem Informasi", "Model divalidasi lebih dahulu, baru dipakai untuk memprediksi citra dari pengguna.")
     langkah([
-        ("Masukan", "Satu foto kain batik yang diunggah pengguna."),
+        ("Masukan", "Satu citra kain batik yang diunggah pengguna."),
         ("Proses", f"{UTAMA} menghitung kemungkinan {JML} motif, lalu keyakinannya dibandingkan dengan ambang {pct(AMBANG, 0)}."),
         ("Keluaran", "Nama motif, nilai keyakinan, dan peta Grad-CAM. Jika di bawah ambang, sistem meminta foto ulang."),
-    ], 3)
+    ], 3, nomor=False)
 
-    subjudul("Data latih dan data uji", "Jumlah berikut berlaku untuk setiap fold. Lima fold membuat setiap foto diuji tepat satu kali.")
+    subjudul("Data Latih dan Data Uji", "Jumlah berikut berlaku untuk setiap fold. Lima fold membuat setiap citra diuji tepat satu kali.")
     angka([
-        ("± 2.157", "Foto latih asli", "Sebelum augmentasi", False),
-        ("± 6.471", "Sampel latih per epoch", "Sesudah augmentasi, 3 variasi per foto", False),
-        ("± 240", "Foto validasi", "Untuk memilih epoch terbaik", False),
-        ("± 600", "Foto uji", "Sekitar 30 foto per motif", False),
+        ("± 2.157", "Citra latih asli", "Sebelum augmentasi", False),
+        ("± 6.471", "Sampel latih per epoch", "Sesudah augmentasi, 3 variasi per citra", False),
+        ("± 240", "Citra validasi", "Untuk memilih epoch terbaik", False),
+        ("± 600", "Citra uji", "Sekitar 30 citra per motif", False),
     ])
     with st.expander("Lihat contoh MixUp dan CutMix"):
-        gambar("contoh_mixup_cutmix.jpg", "Dua foto latih digabung menjadi satu, dan labelnya ikut digabung. Teknik ini membuat model tidak hanya menghafal foto.")
+        gambar("contoh_mixup_cutmix.jpg", "Dua citra latih digabung menjadi satu, dan labelnya ikut digabung. Teknik ini mencegah model hanya menghafal citra latih.")
     with st.expander("Lihat pengaturan pelatihan ConvNeXt-Tiny"):
         st.markdown(
             "- **Bobot awal:** `convnext_tiny.fb_in22k_ft_in1k` (ImageNet-22k), 27,84 juta parameter\n"
@@ -490,11 +480,11 @@ with tab_about:
             "- **Epoch maksimum:** 4 (tahap 1) dan 20 (tahap 2), berhenti lebih awal setelah 7 epoch tanpa perbaikan\n"
             "- **Optimizer:** AdamW, laju belajar 0,0002, weight decay 0,05, batch 64\n"
             "- **Regularisasi:** label smoothing 0,1, MixUp/CutMix, drop path, dropout, dan moving average bobot 0,998\n"
-            "- **Saat menguji:** rata-rata dari foto asli dan tiga versi baliknya (test-time augmentation)\n"
+            "- **Saat menguji:** rata-rata dari citra asli dan tiga versi baliknya (test-time augmentation)\n"
             "- **Perangkat:** Kaggle, 2 GPU Tesla T4, PyTorch 2.11, timm 1.0.30, seed 42"
         )
     catatan(
-        f"<b>Model yang dipasang di website ini</b> adalah {UTAMA} dari fold 4, dengan akurasi {koma(model.info['akurasi_uji_fold'] * 100)}% pada foto uji fold tersebut. "
+        f"<b>Model yang dipasang di website ini</b> adalah {UTAMA} dari fold 4, dengan akurasi {koma(model.info['akurasi_uji_fold'] * 100)}% pada citra uji fold tersebut. "
         f"Angka {ACC}% adalah rata-rata kelima fold."
     )
 
@@ -523,7 +513,7 @@ def galeri():
     kartu = []
     for s in daftar:
         i, n = motif_info.get(tp.norm_key(s), {}), esc(nama_motif(s))
-        asal = f'<span class="pill">📍 {esc(i["asal"])}</span>' if i.get("asal") else ""
+        asal = f'<span class="pill">{esc(i["asal"])}</span>' if i.get("asal") else ""
         kartu.append(
             f'<div class="mcard"><details class="zoom"><summary title="Klik untuk memperbesar"><div class="mcard-banner" style="{tp.motif_bg_css(s)}"></div>'
             f'<span class="zoom-hint">Perbesar</span></summary><div class="zoom-pop">{tp.zoom_html(s)}<div class="zoom-title">{n}</div>'
@@ -534,12 +524,12 @@ def galeri():
 
 
 with tab_motif:
-    judul(f"{JML} motif yang dikenali model", "Foto pada kartu adalah contoh dari dataset penelitian. Klik foto untuk memperbesar.")
+    judul(f"{JML} Motif Batik", "Foto pada kartu adalah contoh dari dataset penelitian. Klik foto untuk memperbesar.")
     galeri()
 
 # ======================= TAB 5: PANDUAN ================================
 with tab_guide:
-    judul("Panduan penggunaan")
+    judul("Panduan Penggunaan")
     langkah([
         ("Unggah foto", "Buka tab Klasifikasi, lalu pilih atau seret foto kain batik ke kotak unggah."),
         ("Baca hasilnya", "Lihat nama motif, tingkat keyakinan, dan kemungkinan motif lain."),
@@ -556,7 +546,7 @@ with tab_guide:
         st.markdown(
             f"- **{pct(AMBANG, 0)} ke atas:** nama motif, kemungkinan lain, dan peta fokus ditampilkan.\n"
             f"- **Di bawah {pct(AMBANG, 0)}:** motif belum dapat dipastikan, dan sistem meminta foto ulang.\n\n"
-            f"Keyakinan tinggi bukan jaminan benar. Dalam pengujian, ambang ini menahan 11 dari {SALAH_SSD} tebakan yang salah, sedangkan 18 lainnya tetap lolos. "
+            f"Keyakinan tinggi bukan jaminan benar. Dalam pengujian, ambang ini menahan 11 dari {SALAH_SSD} prediksi yang salah, sedangkan 18 lainnya tetap ditampilkan. "
             "Karena itu, periksa juga peta fokusnya."
         )
     with st.expander("Apa itu Grad-CAM?"):
@@ -566,12 +556,12 @@ with tab_guide:
         )
     with st.expander("Keterbatasan sistem"):
         st.markdown(
-            f"- Model hanya mengenali **{JML} motif** pada tab Daftar Motif. Foto di luar itu tetap diberi tebakan terdekat.\n"
+            f"- Model hanya mengenali **{JML} motif** pada tab Daftar Motif. Foto di luar itu tetap diberi prediksi terdekat.\n"
             f"- Akurasi {ACC}% diukur pada foto dari dataset yang sama. Hasil pada foto dari kamera atau pencahayaan lain bisa lebih rendah.\n"
             "- Sistem ini prototipe penelitian dan bukan pengganti penilaian ahli batik."
         )
 
 tulis(
-    f'<div class="app-footer"><div class="orn"></div>{tp.undip_logo_html("footer-logo")}<div class="f1">{THESIS_TITLE}</div>'
+    f'<div class="app-footer"><div class="tumpal"></div>{tp.undip_logo_html("footer-logo")}<div class="f1">{THESIS_TITLE}</div>'
     f'<div class="f2">{RESEARCHER} · {PROGRAM}<br>{FACULTY}, {UNIVERSITY} · © 2026</div></div>'
 )

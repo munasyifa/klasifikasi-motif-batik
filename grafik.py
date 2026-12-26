@@ -5,7 +5,7 @@ import altair as alt
 import pandas as pd
 
 SEBELUM, SESUDAH = "#C46A1B", "#2A6099"   # warna tetap untuk dua kondisi
-NETRAL, TINTA, REDUP, GARIS = "#A9B8C8", "#1F2937", "#5B6472", "#E9E3D5"
+NETRAL, TINTA, REDUP, GARIS = "#A9B8C8", "#1F2937", "#4B5563", "#EAE3D3"
 
 
 def koma(x, d: int = 2) -> str:
@@ -16,11 +16,11 @@ def _gaya(c, tinggi=None):
     if tinggi:
         c = c.properties(height=tinggi)
     return (
-        c.configure(background="transparent", padding={"left": 4, "top": 4, "right": 14, "bottom": 4}, font="Plus Jakarta Sans, Segoe UI, sans-serif")
+        c.configure(background="transparent", padding={"left": 4, "top": 4, "right": 14, "bottom": 4}, font="Source Sans, Source Sans Pro, Segoe UI, sans-serif")
         .configure_view(stroke=None)
-        .configure_axis(labelFontSize=13, titleFontSize=13, labelColor=TINTA, titleColor=REDUP, titleFontWeight="normal",
+        .configure_axis(labelFontSize=14, titleFontSize=14, labelColor=TINTA, titleColor=REDUP, titleFontWeight="normal",
                         gridColor=GARIS, domain=False, ticks=False, labelLimit=230, labelPadding=8)
-        .configure_legend(orient="top", labelFontSize=13, title=None, labelColor=TINTA, symbolSize=130, symbolOpacity=1)
+        .configure_legend(orient="top", labelFontSize=14, title=None, labelColor=TINTA, symbolSize=130, symbolOpacity=1)
     )
 
 
@@ -68,8 +68,8 @@ def banding(df: pd.DataFrame, baris: str, a: str, b: str, domain, nama=("Sebelum
         shape=alt.Shape("Kondisi:N", title=None, scale=alt.Scale(domain=list(nama), range=["circle", "square"])),
         tooltip=tip,
     )
-    kiri = dasar.mark_text(align="right", dx=-11, fontSize=12, color=REDUP).encode(y=y, x="lo:Q", text="tlo:N")
-    kanan = dasar.mark_text(align="left", dx=11, fontSize=12, color=TINTA).encode(y=y, x="hi:Q", text="thi:N")
+    kiri = dasar.mark_text(align="right", dx=-11, fontSize=13, color=REDUP).encode(y=y, x="lo:Q", text="tlo:N")
+    kanan = dasar.mark_text(align="left", dx=11, fontSize=13, color=TINTA).encode(y=y, x="hi:Q", text="thi:N")
     return _gaya(garis + titik + kiri + kanan, jarak * len(d) + 40)
 
 
@@ -78,16 +78,16 @@ def confusion(cm: pd.DataFrame):
     kelas = list(cm.columns)
     d = cm.rename_axis("Sebenarnya").reset_index().melt("Sebenarnya", var_name="Prediksi", value_name="Jumlah")
     d["Hasil"] = ["Benar" if s == p else ("Salah" if n else "Kosong") for s, p, n in zip(d["Sebenarnya"], d["Prediksi"], d["Jumlah"])]
-    x = alt.X("Prediksi:N", sort=kelas, title="Tebakan model", axis=alt.Axis(labelAngle=-50, orient="bottom"))
+    x = alt.X("Prediksi:N", sort=kelas, title="Hasil prediksi", axis=alt.Axis(labelAngle=-50, orient="bottom"))
     y = alt.Y("Sebenarnya:N", sort=kelas, title="Motif sebenarnya")
     kotak = alt.Chart(d).mark_rect(stroke="white", strokeWidth=2, cornerRadius=3).encode(
         x=x, y=y,
-        color=alt.Color("Hasil:N", legend=None, scale=alt.Scale(domain=["Benar", "Salah", "Kosong"], range=[SESUDAH, "#F3C9A0", "#F6F3EB"])),
-        tooltip=["Sebenarnya", "Prediksi", alt.Tooltip("Jumlah", title="Jumlah foto")],
+        color=alt.Color("Hasil:N", legend=None, scale=alt.Scale(domain=["Benar", "Salah", "Kosong"], range=[SESUDAH, "#F3C9A0", "#F6F1E6"])),
+        tooltip=["Sebenarnya", "Prediksi", alt.Tooltip("Jumlah", title="Jumlah citra")],
     )
-    teks = alt.Chart(d[d["Jumlah"] > 0]).mark_text(fontSize=12).encode(
+    teks = alt.Chart(d[d["Jumlah"] > 0]).mark_text(fontSize=13).encode(
         x=x, y=y, text="Jumlah:Q", color=alt.condition(alt.datum.Hasil == "Benar", alt.value("white"), alt.value(TINTA)),
-        tooltip=["Sebenarnya", "Prediksi", alt.Tooltip("Jumlah", title="Jumlah foto")],
+        tooltip=["Sebenarnya", "Prediksi", alt.Tooltip("Jumlah", title="Jumlah citra")],
     )
     return _gaya(kotak + teks, 640)
 
@@ -119,7 +119,7 @@ def batang_tertukar(df: pd.DataFrame):
     y = alt.Y("Pasangan:N", sort=list(d["Pasangan"]), title=None)
     dasar = alt.Chart(d)
     b = dasar.mark_bar(size=16, cornerRadiusEnd=4, color=SEBELUM).encode(
-        y=y, x=alt.X("Jumlah:Q", title="Jumlah foto (dari 150 foto per motif)", scale=alt.Scale(domain=[0, 3.3]),
+        y=y, x=alt.X("Jumlah:Q", title="Jumlah citra (dari 150 citra per motif)", scale=alt.Scale(domain=[0, 3.3]),
                      axis=alt.Axis(values=[0, 1, 2, 3], format="d")), tooltip=["Pasangan", "Jumlah"])
-    t = dasar.mark_text(align="left", dx=6, fontSize=12, color=TINTA).encode(y=y, x="Jumlah:Q", text="Jumlah:Q")
+    t = dasar.mark_text(align="left", dx=6, fontSize=13, color=TINTA).encode(y=y, x="Jumlah:Q", text="Jumlah:Q")
     return _gaya(b + t, 30 * len(d) + 40)
