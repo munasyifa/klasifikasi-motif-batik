@@ -340,7 +340,6 @@ def css() -> str:
     return (
         "<style>"
         + teks.replace("__KAWUNG_GELAP__", kawung_uri("#D4AF37", 0.17))
-        .replace("__KAWUNG_TERANG__", kawung_uri("#8B5A2B", 0.075))
         .replace("__TUMPAL__", tumpal_uri("#D4AF37", "#14304F"))
         .replace("__BUNGA__", bunga_uri("#B8922A"))
         .replace("__BUNGA_TERANG__", bunga_uri("#F1DC9A")).replace("__LOGO__", logo_uri())

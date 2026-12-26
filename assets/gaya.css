@@ -16,8 +16,7 @@ header[data-testid="stHeader"] {background: transparent; pointer-events: none !i
 header[data-testid="stHeader"] :is(button, a), header[data-testid="stHeader"] :is(button, a) * {pointer-events: auto !important;}
 
 /* ---------- latar dan gerak ---------- */
-.stApp {background: url('__KAWUNG_TERANG__') #FBF7EE;}
-[data-testid="stMain"] .block-container {background: rgba(251,247,238,.9);}
+.stApp {background: #FBF7EE;}
 @keyframes muncul {from {opacity: 0; transform: translateY(12px);} to {opacity: 1; transform: none;}}
 @keyframes geser {to {transform: translateX(-50%);}}
 @keyframes tumbuh {from {transform: scaleX(0);} to {transform: scaleX(1);}}
@@ -151,7 +150,7 @@ header[data-testid="stHeader"] :is(button, a), header[data-testid="stHeader"] :i
 [class*="st-key-panel_"] {box-shadow: 0 3px 12px rgba(122,68,32,.06); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem;}
 
 /* ---------- sidebar ---------- */
-section[data-testid="stSidebar"] {border-right: 1px solid var(--line); background: url('__KAWUNG_TERANG__') #F3EBDA;}
+section[data-testid="stSidebar"] {border-right: 1px solid var(--line); background: #F3EBDA;}
 .side-brand {display: flex; align-items: center; gap: .7rem; padding-bottom: .5rem;}
 .side-logo {width: 44px; height: 44px; border-radius: 8px; flex: 0 0 44px; background: url('__LOGO__') center / 84% no-repeat, var(--navy);}
 .side-brand-t {font-family: var(--serif) !important; font-weight: 600; font-size: 1.15rem; color: var(--navy); line-height: 1.25;}
