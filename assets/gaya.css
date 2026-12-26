@@ -24,7 +24,7 @@ header[data-testid="stHeader"] :is(button, a), header[data-testid="stHeader"] :i
 
 /* ---------- kepala halaman ---------- */
 .kepala {position: relative; overflow: hidden; min-height: 212px; margin-bottom: .8rem; display: flex; align-items: center; border-radius: 16px;
-  background: url('__KAWUNG_GELAP__'), linear-gradient(110deg, #0E2440 0%, #1A416C 100%); box-shadow: 0 10px 28px rgba(20,48,79,.22);}
+  background: linear-gradient(110deg, #0E2440 0%, #1A416C 100%); box-shadow: 0 10px 28px rgba(20,48,79,.22);}
 .kepala-isi {position: relative; z-index: 2; display: flex; align-items: center; gap: 1.2rem; padding: 1.3rem 1.7rem 2.3rem; max-width: 640px;}
 .kepala-logo {flex: 0 0 auto; background: #fff; border-radius: 10px; padding: .45rem .55rem; line-height: 0; box-shadow: 0 0 0 3px rgba(212,175,55,.55);}
 .kepala-logo img {height: 74px; width: auto;}
@@ -81,7 +81,7 @@ header[data-testid="stHeader"] :is(button, a), header[data-testid="stHeader"] :i
 .num {font-size: 1.75rem; font-weight: 600; color: var(--navy); line-height: 1.25; font-variant-numeric: lining-nums tabular-nums;}
 .num-l {font-size: 1.02rem; font-weight: 600; color: var(--ink); line-height: 1.4; margin-top: .15rem;}
 .num-s {font-size: .96rem; color: var(--muted); line-height: 1.45; margin-top: .1rem;}
-.box.hi {background: url('__KAWUNG_GELAP__'), linear-gradient(135deg, #14304F, #1E4A78); border-color: #14304F; border-top-color: #D4AF37;}
+.box.hi {background: linear-gradient(135deg, #14304F, #1E4A78); border-color: #14304F; border-top-color: #D4AF37;}
 .box.hi .num {color: #F6E3A6;} .box.hi .num-l {color: #fff;} .box.hi .num-s {color: #E3EAF2;}
 .note {background: #FFF9E8; border: 1px solid #E9D48A; border-radius: var(--radius); padding: .85rem 1.1rem; font-size: 1.02rem; line-height: 1.6;
   color: var(--ink); margin: .6rem 0 1.1rem;}
@@ -156,13 +156,13 @@ section[data-testid="stSidebar"] {border-right: 1px solid var(--line); backgroun
 .side-brand-t {font-family: var(--serif) !important; font-weight: 600; font-size: 1.15rem; color: var(--navy); line-height: 1.25;}
 .side-brand-s {font-size: .95rem; color: var(--muted); line-height: 1.3;}
 .side-h {font-size: 1.04rem; color: var(--navy); font-weight: 600; margin: .8rem 0 .3rem;}
-.side-dl {margin: .5rem 0 0; padding: .55rem 1rem .75rem; border-radius: var(--radius); border-top: 4px solid #D4AF37; background: url('__KAWUNG_GELAP__'), linear-gradient(135deg, #14304F, #1E4A78);}
+.side-dl {margin: .5rem 0 0; padding: .55rem 1rem .75rem; border-radius: var(--radius); border-top: 4px solid #D4AF37; background: linear-gradient(135deg, #14304F, #1E4A78);}
 .side-dl dt {font-size: .95rem; color: #F1DC9A; font-weight: 400; margin: .45rem 0 0; line-height: 1.3;}
 .side-dl dd {font-size: 1.04rem; color: #fff; font-weight: 600; margin: 0; line-height: 1.35;}
 
 /* ---------- kaki halaman ---------- */
 .app-footer {position: relative; overflow: hidden; text-align: center; margin-top: 2.4rem; padding: 1.3rem 1.2rem 2.6rem; border-radius: 16px;
-  background: url('__KAWUNG_GELAP__'), linear-gradient(110deg, #0E2440, #1A416C);}
+  background: linear-gradient(110deg, #0E2440, #1A416C);}
 .footer-logo {display: inline-block; background: #fff; border-radius: 8px; padding: .3rem .4rem; line-height: 0; margin-bottom: .6rem;} .footer-logo img {height: 40px;}
 .app-footer .f1 {font-size: 1.04rem; color: #fff; font-weight: 600; line-height: 1.45; text-wrap: balance;}
 .app-footer .f2 {color: #F1DC9A; font-size: 1rem; margin-top: .25rem; line-height: 1.5;}

@@ -230,11 +230,6 @@ def motif_bg_css(slug: str, opacity: float = 0.9) -> str:
 
 
 @lru_cache(maxsize=None)
-def kawung_uri(warna: str, op: float) -> str:
-    return _uri(p_kawung(warna, None, op))
-
-
-@lru_cache(maxsize=None)
 def tumpal_uri(isi: str, garis: str) -> str:
     """Tumpal: deretan segitiga yang lazim menghiasi tepi kain batik."""
     inner = (
@@ -339,8 +334,7 @@ def css() -> str:
         teks = f.read()
     return (
         "<style>"
-        + teks.replace("__KAWUNG_GELAP__", kawung_uri("#D4AF37", 0.17))
-        .replace("__TUMPAL__", tumpal_uri("#D4AF37", "#14304F"))
+        + teks.replace("__TUMPAL__", tumpal_uri("#D4AF37", "#14304F"))
         .replace("__BUNGA__", bunga_uri("#B8922A"))
         .replace("__BUNGA_TERANG__", bunga_uri("#F1DC9A")).replace("__LOGO__", logo_uri())
         + css_foto_kepala()
